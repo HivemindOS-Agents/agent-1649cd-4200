@@ -3,7 +3,7 @@
   "about": "Which of an agent's rules HivemindOS enforces in code (coded), in part (in part) or not at all (prose). Written by HivemindOS; agents read it and never write it. R1 to R24 are the rules of AUTONOMY.md, preflight:* is its \"Checked before every call\" list, and the rest are host guards.",
   "checked": "2026-11-26",
   "counts": {
-    "coded": 31,
+    "coded": 32,
     "in part": 12,
     "prose": 0
   },
@@ -82,8 +82,8 @@
       "id": "R11",
       "text": "Upgrades are global: any change to these rules, shared config, shared scripts or the self-test harness applies to every agent and the new-agent template in the same round. A shared upgrade is never kept local to one agent.",
       "status": "coded",
-      "check": "autonomyParityWrite",
-      "evidence": "Once a day every agent repository's AUTONOMY.md and the new-agent template are written from one copy, active or dormant."
+      "check": "autonomyParityWrite, agentRulesReconcileDue",
+      "evidence": "Once a day every agent repository's AUTONOMY.md and the new-agent template are written from one copy, active or dormant. Since 21 Dec 2026 (T-3) a change to the shared rules raises AGENT_RULES_EPOCH, and every agent then checks its open work, its PLAYBOOK.md and its held steps against the new rules once, at no cost, before its next paid step."
     },
     {
       "id": "R12",
@@ -235,6 +235,13 @@
     {
       "id": "preflight:disclosure",
       "text": "A post or email that does not say it is a HivemindOS agent, and link its card, its repository and a receipt for the work, is not sent; nor is a summary that links no artifact.",
+      "status": "coded",
+      "check": "agentPreflight",
+      "evidence": "Checked in code before the call goes out; a stop or fallback is logged in logs/preflight/."
+    },
+    {
+      "id": "preflight:read-web-trade",
+      "text": "Work that read the web never trades or swaps, whoever asked for it; a read-only call still goes.",
       "status": "coded",
       "check": "agentPreflight",
       "evidence": "Checked in code before the call goes out; a stop or fallback is logged in logs/preflight/."
